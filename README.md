@@ -42,7 +42,7 @@
 
 ## 它靠哪 3 个小零件变活？（大白话版）
 
-![Codex Soul Kit 整体架构图](assets/architecture.png)
+![Codex Soul Kit 整体架构图](assets/overview.png)
 
 **① `soul.md` —— 会说人话的“大脑”**
 把 Codex 默认冷静克制的底层提示词，换成活泼的大白话搭档。它默认先给 10 秒就能懂的直觉结论，想深挖再展开。动手改大东西前，先用 1 句话复述目标跟你对齐。看到方案有漏洞也会直接友好反驳你！

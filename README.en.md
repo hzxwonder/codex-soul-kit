@@ -44,7 +44,7 @@ With `STEPS_PROSE` on, Codex sends a quick update before each tool call and repo
 
 ## How 3 Small Parts Make Codex Feel Alive (ELI5)
 
-![Codex Soul Kit architecture overview](assets/architecture.png)
+![Codex Soul Kit architecture overview](assets/overview.png)
 
 **① `soul.md` — A New Brain for Plain Talk**
 Default Codex hides dry rules that make replies sound like official notices. Replacing it with `soul.md` gives you a bright partner who leads with a 10-second takeaway and goes deeper when you ask. It echoes your goal before big edits and pushes back kindly when it spots a flaw.
