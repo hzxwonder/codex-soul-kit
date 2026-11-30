@@ -1,0 +1,44 @@
+# ==============================================================================
+# OpenAI Codex Desktop / CLI — Recommended Minimal Tuning Snippet
+# Merge these keys into your own ~/.codex/config.toml (keep root keys ABOVE all
+# [section] tables per TOML syntax!).
+# ==============================================================================
+
+# 1. Disable built-in "pragmatic" personality patch so soul.md takes full control
+personality = "none"
+
+# 2. Load custom base instructions (relative to ~/.codex/)
+model_instructions_file = "soul.md"
+
+# Optional: choose your preferred model & reasoning effort
+# model = "gpt-5.4"
+# model_reasoning_effort = "high"
+
+[features]
+memories = true
+multi_agent = true
+
+[memories]
+generate_memories = true
+use_memories = true
+
+[desktop]
+# Show live natural-language commentary before/after tool calls instead of a silent timer
+conversationDetailMode = "STEPS_PROSE"
+sansFontSize = 16
+codeFontSize = 14
+appearanceTheme = "light"
+show-context-window-usage = true
+
+[desktop.appearanceLightChromeTheme]
+accent = "#f077af"
+contrast = 68
+ink = "#202124"
+opaqueWindows = true
+surface = "#fafaf7"
+
+[desktop.appearanceLightChromeTheme.fonts]
+code = '"Consolas", ui-monospace, SFMono-Regular, monospace'
+# Dual-weight paired font built by scripts/build_wenkai_pair.py
+# (Regular = LXGW WenKai GB Screen, Bold = LXGW ZhenKai GB)
+ui = '"LXGW WenKai Reading", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif'

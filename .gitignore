@@ -1,0 +1,6 @@
+.DS_Store
+*.bak
+*.ttf
+*.otf
+__pycache__/
+.venv/
