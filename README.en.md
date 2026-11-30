@@ -35,7 +35,21 @@ When a user sends the request above, change only conversation-style settings. Do
 
 ---
 
+## Real Output Preview: See the Difference at a Glance
+
+Here is the same public webpage query (`Preprints.org` author guide) before and after this kit:
+
+![Before vs After real output comparison](assets/before-after.png)
+
+With `STEPS_PROSE` active, Codex gives a short update before each tool call and sums up the result right after:
+
+![Live before and after tool commentary](assets/tool-commentary.png)
+
+---
+
 ## Why This Kit Works (Explained Like You Are 5)
+
+![Codex Soul Kit architecture overview](assets/architecture.png)
 
 Think of default Codex as a tired engineer who just finished a 50-page report. You ask one short question. It replies with a dense brick of plain text and hides the real warning near the bottom.
 
