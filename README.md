@@ -103,6 +103,33 @@ conversationDetailMode = "STEPS_PROSE"
 
 ---
 
+## 想恢复原样？完全卸载流程
+
+想切回 Codex 默认状态，选下面任意一种方式就行：
+
+**方式 1：一句话让 Agent 帮你还原**
+
+```text
+请帮我参考 https://github.com/hzxwonder/codex-soul-kit 的卸载流程，把 codex 还原回原来的配置
+```
+
+**方式 2：手动 3 步还原**
+
+1. 删除 `~/.codex/soul.md` 和 `~/.codex/hooks.json`（如果目录里有安装脚本生成的 `.bak.*` 备份，把它们改回原名即可）：
+
+```bash
+rm -f ~/.codex/soul.md ~/.codex/hooks.json
+```
+
+2. 打开 `~/.codex/config.toml`，删掉之前加的这 3 行：
+   - `personality = "none"`
+   - `model_instructions_file = "soul.md"`
+   - `conversationDetailMode = "STEPS_PROSE"`
+
+3. 按 **`Cmd + Q`** 退出并重启 Codex Desktop，开一个新对话就彻底恢复默认啦！
+
+---
+
 ## 开源协议
 
 [MIT License](LICENSE)

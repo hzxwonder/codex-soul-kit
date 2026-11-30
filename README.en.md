@@ -105,6 +105,33 @@ Open `~/.codex/soul.md` and edit only two places:
 
 ---
 
+## Uninstall and Restore Your Original Setup
+
+Pick either way to return Codex to its default behavior:
+
+**Option 1: One-Line Restore for AI Agents**
+
+```text
+Please restore my Codex config by following the uninstall steps in https://github.com/hzxwonder/codex-soul-kit
+```
+
+**Option 2: Manual 3-Step Restore**
+
+1. Remove `~/.codex/soul.md` and `~/.codex/hooks.json` (or rename your `.bak.*` backups back to their original names):
+
+```bash
+rm -f ~/.codex/soul.md ~/.codex/hooks.json
+```
+
+2. Open `~/.codex/config.toml` and remove these 3 lines:
+   - `personality = "none"`
+   - `model_instructions_file = "soul.md"`
+   - `conversationDetailMode = "STEPS_PROSE"`
+
+3. Press **`Cmd + Q`** to quit and reopen Codex Desktop. Open a new chat to return to the default setup.
+
+---
+
 ## License
 
 [MIT License](LICENSE)
