@@ -24,7 +24,7 @@ Send this single sentence to **Codex**, **Claude Code**, or **Antigravity**:
 1. Back up `~/.codex/soul.md`, `~/.codex/hooks.json`, and `~/.codex/config.toml` when they exist.
 2. Copy `config/soul.md` and `config/hooks.json` into `~/.codex/`.
 3. Merge `config/config.toml.example` into `~/.codex/config.toml` (`personality = "none"` and `model_instructions_file = "soul.md"` at the top, `conversationDetailMode = "STEPS_PROSE"` under `[desktop]`). Keep existing themes, fonts, and projects untouched.
-4. Tell the user to restart Codex Desktop and open a new chat.
+4. Tell the user to restart Codex Desktop, open **Settings -> Hooks -> User config**, click **Trust all**, and open a new chat.
 
 </details>
 
@@ -90,9 +90,18 @@ Add this line under `[desktop]` for live tool updates:
 conversationDetailMode = "STEPS_PROSE"
 ```
 
-### Step 4: Restart and Open a New Chat
+### Step 4: Restart and Trust the Hook
 
-Press **`Cmd + Q`** to quit and reopen Codex Desktop. Open a **new chat** and approve the hook prompt once. Enjoy!
+1. Press **`Cmd + Q`** to quit and reopen Codex Desktop.
+2. Open **Settings -> Coding -> Hooks**, then click **`User config (1 needs review)`**:
+
+![Open Settings, go to Hooks, and click User config](assets/trust-hook-1.png)
+
+3. Click **`Trust all`** (or click `Trust` on `UserPromptSubmit`):
+
+![Click Trust all to approve UserPromptSubmit](assets/trust-hook-2.png)
+
+4. Open a **new chat** and start talking!
 
 ---
 

@@ -22,7 +22,7 @@
 1. 备份用户现有的 `~/.codex/soul.md`、`~/.codex/hooks.json` 和 `~/.codex/config.toml`。
 2. 复制本仓库的 `config/soul.md` 和 `config/hooks.json` 到 `~/.codex/`。
 3. 把 `config/config.toml.example` 里的开关合并进 `~/.codex/config.toml`（顶部加 `personality = "none"` 和 `model_instructions_file = "soul.md"`，`[desktop]` 下加 `conversationDetailMode = "STEPS_PROSE"`），保持原有主题、字体和项目列表不变。
-4. 提醒用户重启 Codex Desktop 并开一个新对话。
+4. 提醒用户重启 Codex Desktop，进入 **Settings → Hooks → User config** 点击 **Trust all** 信任新版 Hook，然后开一个新对话。
 
 </details>
 
@@ -88,9 +88,18 @@ model_instructions_file = "soul.md"
 conversationDetailMode = "STEPS_PROSE"
 ```
 
-### 第 4 步：重启并开新对话
+### 第 4 步：重启并在设置里信任 Hook
 
-按 **`Cmd + Q`** 退出再重开 Codex Desktop，**开一个新对话**。弹出 Hook 确认时点允许，就能开始聊啦！
+1. 按 **`Cmd + Q`** 退出再重开 Codex Desktop。
+2. 打开左侧 **Settings → Coding → Hooks**，点开 **`User config (1 needs review)`**：
+
+![打开 Settings 中的 Hooks 并点击 User config](assets/trust-hook-1.png)
+
+3. 在弹出的窗口里点击 **`Trust all`**（或单条的 `Trust`）并开启开关：
+
+![点击 Trust all 信任 UserPromptSubmit Hook](assets/trust-hook-2.png)
+
+4. 最后**开一个新对话**，就能跟雾岛澄聊起来啦！
 
 ---
 
