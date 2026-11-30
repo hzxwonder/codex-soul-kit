@@ -4,7 +4,7 @@
 
 > Hey, wait! Are you tired of Codex talking like a cold ticket machine, dumping gray text walls, using stiff jargon, and guessing your goal wrong?
 >
-> Stay right here! I am Sumi. This kit turns Codex into a lively research and coding partner. It uses plain words, keeps layouts airy, and checks your intent before long work.
+> Stay right here! I am Sumi. This kit leaves your UI theme and fonts untouched. It changes only the conversation style so Codex talks plainly, uses airy layouts, and checks your intent before long work.
 
 ---
 
@@ -16,22 +16,20 @@ Do you want your agent to handle every step? Send this single sentence to **Code
 请帮我参考该项目 https://github.com/hzxwonder/codex-soul-kit ，来配置 codex
 ```
 
-*(English prompt version: `Please configure my local Codex using https://github.com/hzxwonder/codex-soul-kit`)*
+*(English prompt version: `Please configure my local Codex conversation style using https://github.com/hzxwonder/codex-soul-kit`)*
 
 <details>
 <summary>🤖 Exact Checklist for AI Agents (Click to expand)</summary>
 
-When a user sends the request above, follow these 6 steps in order. Do not skip backups or syntax checks.
+When a user sends the request above, change only conversation-style settings. Do not edit the user's fonts, font sizes, or UI theme. Follow these 5 steps in order.
 
 1. Read or clone `https://github.com/hzxwonder/codex-soul-kit`.
 2. Back up `~/.codex/soul.md`, `~/.codex/AGENTS.md`, `~/.codex/hooks.json`, and `~/.codex/config.toml` as `.bak` files when they exist.
 3. Copy `config/soul.md`, `config/AGENTS.md`, and `config/hooks.json` into `~/.codex/`.
-4. Merge the keys from `config/config.toml.example` into `~/.codex/config.toml`. Keep the user's existing `[projects]`, `[mcp_servers]`, and `[plugins]` blocks intact.
+4. Merge only the behavior keys from `config/config.toml.example` into `~/.codex/config.toml`. Keep the user's existing UI theme, fonts, `[projects]`, `[mcp_servers]`, and `[plugins]` blocks intact.
    - Place `personality = "none"` and `model_instructions_file = "soul.md"` at the top of `config.toml`, above every `[section]` header.
-   - Add `conversationDetailMode = "STEPS_PROSE"` and `sansFontSize = 16` under `[desktop]`.
-   - Set `contrast = 68` and `fonts.ui` under `[desktop.appearanceLightChromeTheme]`.
-5. Ask macOS users if they want the dual-weight Chinese reading font. If they say yes, run `python3 scripts/build_wenkai_pair.py` (requires `fonttools`).
-6. Check TOML syntax in `~/.codex/config.toml` and JSON output in `~/.codex/hooks.json`. Tell the user to quit (`Cmd + Q`) and reopen Codex Desktop, open a new chat, and approve the updated hook.
+   - Add `conversationDetailMode = "STEPS_PROSE"` under `[desktop]`.
+5. Check TOML syntax in `~/.codex/config.toml` and JSON output in `~/.codex/hooks.json`. Tell the user to quit (`Cmd + Q`) and reopen Codex Desktop, open a new chat, and approve the updated hook.
 
 </details>
 
@@ -41,7 +39,7 @@ When a user sends the request above, follow these 6 steps in order. Do not skip 
 
 Think of default Codex as a tired engineer who just finished a 50-page report. You ask one short question. It replies with a dense brick of plain text and hides the real warning near the bottom.
 
-This kit replaces 4 small parts so Codex talks clearly and looks easy on your eyes.
+This kit keeps your desktop theme and fonts as they are. It updates 4 small prompt and config parts so Codex talks clearly.
 
 **① `config/soul.md` — A New Brain for Plain Talk**
 Default Codex hides long system rules that push the model toward a flat, dry tone. We replace that base file with `soul.md`. It pairs a lively Chinese persona with crisp English engineering rules and 4 sample dialogues. You keep full coding rigor, and you get natural human talk at the same time.
@@ -52,8 +50,8 @@ This file keeps strict factual honesty, minimal code edits, and a subagent role 
 **③ `config/hooks.json` — A Tiny Sticky Note Before Every Turn**
 During long tasks, models drift back to stiff report language. This tiny `UserPromptSubmit` hook nudges Codex before every message. It reminds the model to check intent first, avoid cryptic shorthand, keep paragraphs airy, and add a natural personal reaction.
 
-**④ `config/config.toml` + Dual-Weight Font — Breathing Room for Your Eyes**
-Setting `STEPS_PROSE` shows live one-line updates before and after tool calls. You stop staring at a silent `Worked for 30s` timer. On macOS, our script also pairs **LXGW WenKai GB Screen (Regular)** with **LXGW ZhenKai GB (Bold)** into one font family. Body text stays warm and full, and bold headings stand out at a glance.
+**④ `config/config.toml` Switches — Disable the Cold Patch, Show Live Updates**
+You add only a few behavior keys. They disable the built-in `pragmatic` style, load `soul.md`, and turn on `STEPS_PROSE`. You see live plain-language updates before and after tool calls instead of a silent `Worked for 30s` timer.
 
 ---
 
@@ -62,18 +60,18 @@ Setting `STEPS_PROSE` shows live one-line updates before and after tool calls. Y
 | Default Codex Pain Point | With Codex Soul Kit |
 | :--- | :--- |
 | Replies start with cold labels like `1. Deadline:` and pack 5 lines into one bullet | Opens with a `>` core takeaway block, then uses standalone `**① Action Title**` lines with short plain text |
-| Dense gray text with faint, hard-to-spot bold words | Highlights 2–8 character critical rules in gray `` `pill` `` tags, paired with a true Bold Chinese font |
+| Dense gray text with hard-to-spot key points | Highlights 2–8 character critical rules in gray `` `pill` `` tags and separates sections with `---` |
 | Cryptic "engineer telegram" shorthand with missing subjects and causes | Explains the plain cause and effect first, then puts the code or English term in parentheses |
 | Guesses wrong on short prompts and spends 30 minutes editing the wrong thing | **Intent Echo Gate**: restates your goal in 1–2 plain sentences and checks with you before non-trivial work |
 | Flatters bad ideas instead of flagging flaws | **Anti-Sycophancy**: pushes back warmly on weak logic and checks primary evidence with tools |
 | Adds timid hedging and AI clichés when editing papers or docs | **Anti-Defensive Writing**: keeps evidence-backed claims clear and lists overclaiming notes outside the draft |
 | Loses track after compaction or leaks internal tool shorthand | **Self-Contained Dual Memory**: writes clean `.project-memory/MEMORY.md` notes for a first-time reader |
 
-Haha, I once forgot to restart Codex Desktop after changing the config and stared at an old chat for ten minutes! Follow the 5 short steps below and you will avoid that trap.
+Haha, I once forgot to restart Codex Desktop after changing the config and stared at an old chat for ten minutes! Follow the 4 short steps below and you will avoid that trap.
 
 ---
 
-## Step-by-Step Manual Setup (3 Minutes)
+## Step-by-Step Manual Setup (2 Minutes)
 
 Each step does one concrete action. Follow them in order.
 
@@ -95,9 +93,9 @@ chmod +x scripts/install.sh
 ./scripts/install.sh
 ```
 
-### Step 3: Update `~/.codex/config.toml`
+### Step 3: Add Minimal Switches to `~/.codex/config.toml`
 
-Open `~/.codex/config.toml`. Copy the two snippets below from [config/config.toml.example](config/config.toml.example).
+Open `~/.codex/config.toml`. Add only the two tiny blocks below from [config/config.toml.example](config/config.toml.example). Leave your existing theme and fonts alone.
 
 **Part A: Place these two lines at the very top of the file (above every `[section]` header):**
 
@@ -108,40 +106,14 @@ model_instructions_file = "soul.md"
 
 > ⚠️ Do not paste these two lines at the bottom of `config.toml`. TOML places bottom keys inside the previous `[section]`, and Codex ignores them.
 
-**Part B: Merge these settings into your `[desktop]` blocks:**
+**Part B: Enable live tool updates under `[desktop]`:**
 
 ```toml
 [desktop]
 conversationDetailMode = "STEPS_PROSE"
-sansFontSize = 16
-codeFontSize = 14
-
-[desktop.appearanceLightChromeTheme]
-accent = "#f077af"
-contrast = 68
-ink = "#202124"
-opaqueWindows = true
-surface = "#fafaf7"
-
-[desktop.appearanceLightChromeTheme.fonts]
-code = '"Consolas", ui-monospace, SFMono-Regular, monospace'
-ui = '"LXGW WenKai Reading", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif'
 ```
 
-*(If you want to skip custom fonts, change the last line to `ui = '"PingFang SC", -apple-system, sans-serif'`.)*
-
-### Step 4: (Optional, Recommended on macOS) Build the Dual-Weight Font
-
-On macOS, `PingFang SC` lacks a heavy bold weight, `Hiragino Sans GB` looks too thin in body text, and `LXGW WenKai GB Screen` ships as a single Regular weight.
-
-Run these two commands. The script downloads **LXGW WenKai GB Screen** and **LXGW ZhenKai GB** from official GitHub releases. It pairs them as Regular (`400`) and Bold (`700`) under `LXGW WenKai Reading` and saves both files into `~/Library/Fonts`:
-
-```bash
-pip install fonttools
-python3 scripts/build_wenkai_pair.py
-```
-
-### Step 5: Restart Codex Desktop and Open a New Chat
+### Step 4: Restart Codex Desktop and Open a New Chat
 
 1. Press **`Cmd + Q`** to quit Codex Desktop completely.
 2. Reopen Codex Desktop.
@@ -171,9 +143,8 @@ Keep the middle sections untouched. The intent gate, dual memory, Socratic mode,
 
 ---
 
-## License & Credits
+## License
 
-- Configuration files and scripts in this repository use the [MIT License](LICENSE).
-- The font builder script downloads [LXGW WenKai Screen](https://github.com/lxgw/LxgwWenKai-Screen) and [LXGW ZhenKai](https://github.com/lxgw/LxgwZhenKai) by [@lxgw](https://github.com/lxgw), licensed under **SIL Open Font License 1.1**. This repository does not bundle font binaries.
+All configuration files and scripts in this repository use the [MIT License](LICENSE).
 
-Go try your upgraded partner! If you build a fun persona or a cleaner layout trick, open an Issue or Pull Request and share it with everyone!
+Go try your upgraded partner! If you build a fun persona or a cleaner plain-talk trick, open an Issue or Pull Request and share it with everyone!
