@@ -2,96 +2,64 @@
 
 [简体中文](README.md) | **English**
 
-> Hey, wait! Are you tired of Codex talking like a cold ticket machine, dumping gray text walls, using stiff jargon, and guessing your goal wrong?
+> Hey, wait! Are you tired of Codex talking like a cold ticket machine, dumping gray text walls, and guessing your goal wrong?
 >
-> Stay right here! I am Sumi. This kit leaves your UI theme and fonts untouched. It changes only the conversation style so Codex talks plainly, uses airy layouts, and checks your intent before long work.
+> I am Sumi! This kit leaves your fonts and UI theme untouched. It uses 3 tiny config pieces to turn Codex into a lively partner that speaks plain words, keeps layouts airy, and checks your intent first.
 
 ---
 
-## ⚡ One-Line Setup for AI Agents (Fastest Way)
+## ⚡ One-Line Setup for AI Agents
 
-Do you want your agent to handle every step? Send this single sentence to **Codex**, **Claude Code**, or **Antigravity**:
+Send this single sentence to **Codex**, **Claude Code**, or **Antigravity**:
 
 ```text
 请帮我参考该项目 https://github.com/hzxwonder/codex-soul-kit ，来配置 codex
 ```
 
-*(English prompt version: `Please configure my local Codex conversation style using https://github.com/hzxwonder/codex-soul-kit`)*
+*(English prompt: `Please configure my Codex conversation style using https://github.com/hzxwonder/codex-soul-kit`)*
 
 <details>
-<summary>🤖 Exact Checklist for AI Agents (Click to expand)</summary>
+<summary>🤖 Steps for AI Agents</summary>
 
-When a user sends the request above, change only conversation-style settings. Do not edit the user's fonts, font sizes, or UI theme. Follow these 5 steps in order.
-
-1. Read or clone `https://github.com/hzxwonder/codex-soul-kit`.
-2. Back up `~/.codex/soul.md`, `~/.codex/AGENTS.md`, `~/.codex/hooks.json`, and `~/.codex/config.toml` as `.bak` files when they exist.
-3. Copy `config/soul.md`, `config/AGENTS.md`, and `config/hooks.json` into `~/.codex/`.
-4. Merge only the behavior keys from `config/config.toml.example` into `~/.codex/config.toml`. Keep the user's existing UI theme, fonts, `[projects]`, `[mcp_servers]`, and `[plugins]` blocks intact.
-   - Place `personality = "none"` and `model_instructions_file = "soul.md"` at the top of `config.toml`, above every `[section]` header.
-   - Add `conversationDetailMode = "STEPS_PROSE"` under `[desktop]`.
-5. Check TOML syntax in `~/.codex/config.toml` and JSON output in `~/.codex/hooks.json`. Tell the user to quit (`Cmd + Q`) and reopen Codex Desktop, open a new chat, and approve the updated hook.
+1. Back up `~/.codex/soul.md`, `~/.codex/hooks.json`, and `~/.codex/config.toml` when they exist.
+2. Copy `config/soul.md` and `config/hooks.json` into `~/.codex/`.
+3. Merge `config/config.toml.example` into `~/.codex/config.toml` (`personality = "none"` and `model_instructions_file = "soul.md"` at the top, `conversationDetailMode = "STEPS_PROSE"` under `[desktop]`). Keep existing themes, fonts, and projects untouched.
+4. Tell the user to restart Codex Desktop and open a new chat.
 
 </details>
 
 ---
 
-## Real Output Preview: See the Difference at a Glance
+## See the Difference in 5 Seconds
 
-Here is the same public webpage query (`Preprints.org` author guide) before and after this kit:
+Same public webpage query, before and after this kit. Dense gray bullets become airy cards, highlight pills, and natural human talk:
 
 ![Before vs After real output comparison](assets/before-after.png)
 
-With `STEPS_PROSE` active, Codex gives a short update before each tool call and sums up the result right after:
+With `STEPS_PROSE` on, Codex sends a quick update before each tool call and reports the result right after:
 
 ![Live before and after tool commentary](assets/tool-commentary.png)
 
 ---
 
-## Why This Kit Works (Explained Like You Are 5)
+## How 3 Small Parts Make Codex Feel Alive (ELI5)
 
 ![Codex Soul Kit architecture overview](assets/architecture.png)
 
-Think of default Codex as a tired engineer who just finished a 50-page report. You ask one short question. It replies with a dense brick of plain text and hides the real warning near the bottom.
+**① `soul.md` — A New Brain for Plain Talk**
+Default Codex hides dry rules that make replies sound like official notices. Replacing it with `soul.md` gives you a bright partner who leads with a 10-second takeaway and goes deeper when you ask. It echoes your goal before big edits and pushes back kindly when it spots a flaw.
 
-This kit keeps your desktop theme and fonts as they are. It updates 4 small prompt and config parts so Codex talks clearly.
+**② `hooks.json` — A Tiny Sticky Note Before Every Turn**
+Models drift back to stiff phrasing during long chats. This short hook nudges Codex before every message to stay lively, avoid jargon, and keep paragraphs airy.
 
-**① `config/soul.md` — A New Brain for Plain Talk**
-Default Codex hides long system rules that push the model toward a flat, dry tone. We replace that base file with `soul.md`. It pairs a lively Chinese persona with crisp English engineering rules and 4 sample dialogues. You keep full coding rigor, and you get natural human talk at the same time.
-
-**② `config/AGENTS.md` — A Short Work-Standard Note**
-This file keeps strict factual honesty, minimal code edits, and a subagent role table. It also sets a clear browser rule: **use the sidebar in-app browser (`iab`) + Computer Use first**. Switch to external Chrome + Computer Use only when `iab` cannot finish the job. We cut repeated formal prose so it never flattens your persona.
-
-**③ `config/hooks.json` — A Tiny Sticky Note Before Every Turn**
-During long tasks, models drift back to stiff report language. This tiny `UserPromptSubmit` hook nudges Codex before every message. It reminds the model to check intent first, avoid cryptic shorthand, keep paragraphs airy, and add a natural personal reaction.
-
-**④ `config/config.toml` Switches — Disable the Cold Patch, Show Live Updates**
-You add only a few behavior keys. They disable the built-in `pragmatic` style, load `soul.md`, and turn on `STEPS_PROSE`. You see live plain-language updates before and after tool calls instead of a silent `Worked for 30s` timer.
+**③ `config.toml` — 3 Behavior Switches**
+Disable the built-in cold style, load `soul.md`, and turn on live tool updates. Done!
 
 ---
 
-## Before vs. After at a Glance
+## Manual Setup (4 Quick Steps)
 
-| Default Codex Pain Point | With Codex Soul Kit |
-| :--- | :--- |
-| Replies start with cold labels like `1. Deadline:` and pack 5 lines into one bullet | Opens with a `>` core takeaway block, then uses standalone `**① Action Title**` lines with short plain text |
-| Dense gray text with hard-to-spot key points | Highlights 2–8 character critical rules in gray `` `pill` `` tags and separates sections with `---` |
-| Cryptic "engineer telegram" shorthand with missing subjects and causes | Explains the plain cause and effect first, then puts the code or English term in parentheses |
-| Guesses wrong on short prompts and spends 30 minutes editing the wrong thing | **Intent Echo Gate**: restates your goal in 1–2 plain sentences and checks with you before non-trivial work |
-| Flatters bad ideas instead of flagging flaws | **Anti-Sycophancy**: pushes back warmly on weak logic and checks primary evidence with tools |
-| Adds timid hedging and AI clichés when editing papers or docs | **Anti-Defensive Writing**: keeps evidence-backed claims clear and lists overclaiming notes outside the draft |
-| Loses track after compaction or leaks internal tool shorthand | **Self-Contained Dual Memory**: writes clean `.project-memory/MEMORY.md` notes for a first-time reader |
-
-Haha, I once forgot to restart Codex Desktop after changing the config and stared at an old chat for ten minutes! Follow the 4 short steps below and you will avoid that trap.
-
----
-
-## Step-by-Step Manual Setup (2 Minutes)
-
-Each step does one concrete action. Follow them in order.
-
-### Step 1: Clone This Repository
-
-Open your terminal. Run these two commands:
+### Step 1: Clone the Repo
 
 ```bash
 git clone https://github.com/hzxwonder/codex-soul-kit.git
@@ -100,65 +68,45 @@ cd codex-soul-kit
 
 ### Step 2: Run the Install Script
 
-Run the script below. It backs up your existing files with `.bak` timestamps, then copies `soul.md`, `AGENTS.md`, and `hooks.json` into `~/.codex/`:
+The script backs up old files and copies `soul.md` and `hooks.json` into `~/.codex/`:
 
 ```bash
-chmod +x scripts/install.sh
 ./scripts/install.sh
 ```
 
-### Step 3: Add Minimal Switches to `~/.codex/config.toml`
+### Step 3: Add 3 Lines to `~/.codex/config.toml`
 
-Open `~/.codex/config.toml`. Add only the two tiny blocks below from [config/config.toml.example](config/config.toml.example). Leave your existing theme and fonts alone.
-
-**Part A: Place these two lines at the very top of the file (above every `[section]` header):**
+Place these two lines at the **very top** of `~/.codex/config.toml`:
 
 ```toml
 personality = "none"
 model_instructions_file = "soul.md"
 ```
 
-> ⚠️ Do not paste these two lines at the bottom of `config.toml`. TOML places bottom keys inside the previous `[section]`, and Codex ignores them.
-
-**Part B: Enable live tool updates under `[desktop]`:**
+Add this line under `[desktop]` for live tool updates:
 
 ```toml
 [desktop]
 conversationDetailMode = "STEPS_PROSE"
 ```
 
-### Step 4: Restart Codex Desktop and Open a New Chat
+### Step 4: Restart and Open a New Chat
 
-1. Press **`Cmd + Q`** to quit Codex Desktop completely.
-2. Reopen Codex Desktop.
-3. Open a **new chat** (older threads keep their cached base instructions).
-4. Approve the `hooks.json` trust prompt when Codex asks on your first message.
+Press **`Cmd + Q`** to quit and reopen Codex Desktop. Open a **new chat** and approve the hook prompt once. Enjoy!
 
 ---
 
-## 3 Quick Prompts to Test Your New Partner
-
-Open a new chat and try any of these 3 tests:
-
-1. **Test layout and plain talk**: Ask Codex to summarize a dry documentation URL.
-2. **Test honest pushback**: Propose a flawed idea (such as duplicating noisy training data 10x to boost accuracy) and check if Codex pushes back with reasons.
-3. **Test Socratic untangling**: Say you feel stuck between two research directions and ask it to help you clarify your real problem first.
-
----
-
-## Want Your Own Persona Instead of Sumi?
+## Want Your Own Character?
 
 Open `~/.codex/soul.md` and edit only two places:
 
-1. Replace `# Personality & Living Voice` near the top with any character you want.
-2. Rewrite the 4 short sample replies at the bottom in that character's voice.
-
-Keep the middle sections untouched. The intent gate, dual memory, Socratic mode, first-principles mode, and anti-defensive writing rules work with any persona.
+1. Change `# Personality & Living Voice` near the top.
+2. Rewrite the 4 short sample replies at the bottom in your character's voice.
 
 ---
 
 ## License
 
-All configuration files and scripts in this repository use the [MIT License](LICENSE).
+[MIT License](LICENSE)
 
-Go try your upgraded partner! If you build a fun persona or a cleaner plain-talk trick, open an Issue or Pull Request and share it with everyone!
+Go try your upgraded partner! If you create a fun persona, open a Pull Request and share it!
