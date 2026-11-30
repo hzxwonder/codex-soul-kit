@@ -57,6 +57,17 @@ Disable the built-in cold style, load `soul.md`, and turn on live tool updates. 
 
 ---
 
+## Tested Setup and Compatibility
+
+- **Tested setup**: **Simplified Chinese chat** · **macOS Codex Desktop App** · **GPT-6 series models**
+- **Also works well for (not limited to)**:
+  - **Clients and OS**: Codex CLI, plus Windows and Linux setups (on Windows, copy the files from `config/` directly)
+  - **Models**: GPT-5 series and other strong instruction-following models that support `model_instructions_file` or custom system prompts
+  - **Languages and personas**: Edit the default language, persona, and 4 sample replies in `soul.md` to switch to English, Japanese, or any character you like
+  - **Common tasks**: Research lookups, coding and debugging, paper editing without AI clichés, multi-step projects, and untangling unclear ideas
+
+---
+
 ## Manual Setup (4 Quick Steps)
 
 ### Step 1: Clone the Repo
