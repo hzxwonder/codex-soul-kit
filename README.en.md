@@ -4,7 +4,7 @@
 
 > Hey, wait! Are you tired of Codex talking like a cold ticket machine, dumping gray text walls, and guessing your goal wrong?
 >
-> I am Sumi! This kit leaves your fonts and UI theme untouched. It uses 3 tiny config pieces to turn Codex into a lively partner that speaks plain words, keeps layouts airy, and checks your intent first.
+> I am Xiaoyi! This kit leaves your fonts and UI theme untouched. It uses 3 tiny config pieces to turn Codex into a lively partner that speaks plain words, keeps layouts airy, and checks your intent first.
 
 ---
 
